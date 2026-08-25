@@ -1,0 +1,3 @@
+package service
+import("testing"; "context"; "errors"; "github.com/11DingKing/lushan-visit-pass-go/internal/domain")
+func TestRescheduleReleasesOriginalQuota(t *testing.T){ f:=newServiceFixture(t); a:=f.reserveAndActivate(t,"zone_guling",f.clock.Now().AddDate(0,0,1)); _,err:=f.service.Reschedule(f.visitor,a.Reservation.ID,f.clock.Now().AddDate(0,0,2)); if err!=nil { t.Fatalf("改期不应因原日期配额释放失败: %v",err) }; q,err:=f.store.ZoneQuotaByDate(context.Background(),"zone_guling",f.clock.Now().AddDate(0,0,1)); if err!=nil {t.Fatal(err)}; if q.Reserved!=0 {t.Fatalf("原日期 reserved=%d，期望 0",q.Reserved)}; _=errors.Is; _=domain.ErrConflict }
