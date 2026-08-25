@@ -1,0 +1,8 @@
+/data/
+/.gomark-authoring/
+/.env
+/coverage.out
+/lushan-pass
+*.db
+*.db-shm
+*.db-wal
